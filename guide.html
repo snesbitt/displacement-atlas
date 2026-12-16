@@ -32,10 +32,15 @@
 <p>The timeline draws UNHCR's total for each year from 2011 as a line, so a reader sees the crises against the rise in displacement. The moving dots always show the latest release, and the caption says so.</p>
 
 <h2>6. Check before you publish</h2>
-<p>Read-only checks run on every change. They confirm the numbers in the page text match the data, that no dated figure is past its expiry, that the live site serves the same files as the repo, and that no em dash slipped into the copy. A separate job refreshes data and opens a pull request. It never publishes on its own.</p>
+<p>Read-only checks run on every change and again every Monday. They confirm the numbers in the page text match the data, that no dated figure is past its expiry, that the live site serves the same files as the repo, and that no em dash slipped into the copy.</p>
+
+<h2>7. Let the schedule do the looking</h2>
+<p>A job that writes is never the job that checks. The refresh job runs every Monday, an hour before the checks. It asks the mirror for the newest release and compares it with the one on the page. If nothing is new, it stops. If something is, it rebuilds the data and opens a pull request, and the checks hold it until the About and Roadmap figures match.</p>
+<p>The mirror does not carry UNHCR's own publication date. The job writes the day it first saw the release and asks the reviewer to correct it. Guessing a date would be worse than flagging one.</p>
+<p>Hand-kept facts get a reviewer too. A scheduled Claude session reads the expiry dates every week, looks up what is about to lapse, and sends the proposed figures with their sources. It does not change the site itself.</p>
 
 <h2>A starting prompt</h2>
-<pre>Build a static, single-page interactive globe of forced displacement from the latest UNHCR release. Use d3 and topojson served from the site. Show the largest origin to host routes as moving dots, shade countries by internal displacement, and add camp locations from UNHCR geoservices. Label every figure with its source and date. Never estimate a missing number. Add a read-only check that fails when a dated figure expires.</pre>
+<pre>Build a static, single-page interactive globe of forced displacement from the latest UNHCR release. Use d3 and topojson served from the site. Show the largest origin to host routes as moving dots, shade countries by internal displacement, and add camp locations from UNHCR geoservices. Label every figure with its source and date. Never estimate a missing number. Add a read-only check that fails when a dated figure expires, and a weekly job that opens a pull request when the source publishes a new release.</pre>
 </main>
 <footer>See the <a href="roadmap.html">Roadmap</a> for what changed and when.</footer>
 </body>

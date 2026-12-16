@@ -11,7 +11,7 @@
 <body>
 <nav><a class="home" href="./">Displacement Atlas</a><a href="about.html" aria-current="page">About</a><a href="guide.html">Guide</a><a href="roadmap.html">Roadmap</a></nav>
 <main>
-<p class="kick">Charter v1 · December 2026</p>
+<p class="kick">Charter v2 · December 2026</p>
 <h1>About the atlas</h1>
 <p class="lede">A globe of where people were forced from their homes at mid-2026, where they went, and where they are living now. Every figure on it comes from a public source and carries a date.</p>
 
@@ -40,11 +40,16 @@
 <h2>How it is built</h2>
 <p>Static HTML, one stylesheet and one script, with d3 and topojson served from this site. Data lives in six JSON files in <code>data/</code>. There is no build step, no database and no server code. Map outlines are Natural Earth 1:50m, with lakes and rivers. Fonts are Newsreader and DM Sans (SIL OFL), icons are Lucide (ISC), all served from this site.</p>
 
+<h2>How it stays current</h2>
+<p>Every Monday a job checks whether UNHCR has put out a newer release. When it has, the job rebuilds the data and opens a pull request for a person to check and merge. UNHCR publishes twice a year, so most weeks nothing changes.</p>
+<p>The layers kept by hand get a weekly review from a scheduled Claude session. It finds anything close to its expiry date, looks up the current figure at the source the atlas names, and proposes the change. A person makes it.</p>
+<p>Read-only checks run on every change and every Monday. They fail when a page states a figure the data does not support, when anything is past its date, or when the live site stops matching the repository.</p>
+
 <h2>What it won't do</h2>
 <p>It won't estimate a number a source does not publish. When a figure passes its own expiry date, a check fails and the page is not republished until someone updates it.</p>
 <p>It won't track visitors. There are no accounts, no analytics and no cookies.</p>
 <p>It won't present UNHCR totals as IRC client counts.</p>
 </main>
-<footer>Data: UNHCR, IOM, IRC, WHO, ECDC. Cartography: Natural Earth 1:50m. Fonts: Newsreader and DM Sans (SIL OFL). Icons: Lucide (ISC). Layout inspired by The Human Atlas.</footer>
+<footer>Data: UNHCR, IOM, IRC, WHO, ECDC. Cartography: Natural Earth 1:50m. Fonts: Newsreader and DM Sans (SIL OFL). Icons: Lucide (ISC). Layout inspired by The Human Atlas. Part of <a href="https://theagenticportfolio.org">The Agentic Portfolio</a>.</footer>
 </body>
 </html>
