@@ -203,13 +203,24 @@ const ircC=IRC.map(i=>C[i]).filter(Boolean);
 const ircDisp=sum(ircC,'f')+sum(ircC,'d'),allDisp=T.h+T.d,ircHost=sum(ircC,'h');
 const pct=v=>Math.round(100*v)+'%';
 const topR=flows.slice().sort((a,b)=>b.v-a.v).slice(0,6),topI=all.filter(c=>c.d).sort((a,b)=>b.d-a.d).slice(0,6);
+// Key facts quoted from the IRC Watchlist report (data/irc.json watchlist_facts). Global figures in the report's own words, with its source.
+const KF=IR.watchlist_facts;
+const dmy=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+function keyFacts(){if(!KF)return'';const ps=KF.population_share;
+ return `<h3>Key facts from the ${esc(KF.title)}</h3>
+ <p class="kfl"><b>${ps}%</b> ${esc(KF.shares_lead)}:</p>
+ <div class="kf">${KF.shares.map(f=>`<div class="kfr"><div class="kft" aria-hidden="true"><div style="width:${f.v}%"></div><i style="left:${ps}%"></i></div><p><b>${f.v}%</b> ${esc(f.t)}${f.n?`<span>${esc(f.n)}</span>`:''}</p></div>`).join('')}</div>
+ <div class="figs">${KF.headline.map(h=>`<div class="fig"><b>${esc(h.v)}</b><span>${esc(h.t)}</span></div>`).join('')}</div>
+ <details class="kfm"><summary>More from the Watchlist</summary><ul>${KF.more.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>
+ <p class="src">Global figures quoted from the <a href="${esc(KF.source)}">IRC ${esc(KF.title)}</a>, read ${dmy(KF.read)}. The dark mark on each bar is the Watchlist countries' ${ps}% share of the world's people.</p>`}
 function summary(){if(!cardOpen)return;
  if(view==='irc'){const ir=ircC.map(c=>({l:c.n,v:c.f+c.d+c.h,w:watchSet.has(c.i)})).sort((a,b)=>b.v-a.v).slice(0,8);
  card.innerHTML=`${xb}<h2>The IRC serves clients in the countries <em>${pct(ircDisp/allDisp)}</em> of displaced people come from</h2>
  <p>Its ${IRC.length} country programs reach clients where ${pct(ircHost/T.h)} of people sheltering across borders and ${pct(sum(ircC,'d')/T.d)} of people displaced at home are living. Counts are UNHCR country totals, not IRC client numbers.</p>
  <div class="figs"><div class="fig"><b>${IRC.length}</b><span>country programs</span></div><div class="fig"><b>${WATCH.filter(i=>ircSet.has(i)).length} of ${WATCH.length}</b><span>Watchlist countries with IRC programs</span></div></div>
- <h3>Program countries by displaced people</h3>${bars(ir,ir[0].v,'#e0a800')}
- <h3>2027 Emergency Watchlist</h3><div class="chips">${WATCH.map((i,k)=>`<span class="chip${k<10?' w':''}">${k<10?(k+1)+'. ':''}${esc(nm(i))}</span>`).join('')}</div>`}
+ <h3>2027 Emergency Watchlist</h3><div class="chips">${WATCH.map((i,k)=>`<span class="chip${k<10?' w':''}">${k<10?(k+1)+'. ':''}${esc(nm(i))}</span>`).join('')}</div>
+ ${keyFacts()}
+ <h3>Program countries by displaced people</h3>${bars(ir,ir[0].v,'#e0a800')}`}
  else{card.innerHTML=`${xb}<h2><em>${Math.round(T.h/1e6)} million</em> people were living outside their own country at mid-2026</h2>
  <p>${Math.round(T.d/1e6)} million more were displaced inside it. Each moving dot stands for ${fm(PER)} people on a route. Drag the globe, tap a country or marker, or open the timeline.</p>
  <div class="figs"><div class="fig"><b>${(T.h/1e6).toFixed(1)}M</b><span>fled abroad</span></div><div class="fig"><b>${(T.d/1e6).toFixed(1)}M</b><span>displaced at home</span></div><div class="fig"><b>${(T.u/1e6).toFixed(1)}M</b><span>Palestine refugees under UNRWA</span></div><div class="fig"><b>${((T.h-T.p)/1e6).toFixed(1)}M</b><span>change abroad since end-2025</span></div></div>

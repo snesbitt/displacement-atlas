@@ -25,7 +25,9 @@ UNHCR API itself was not reachable from the build machine in December 2026.
 
 - `ebola26` in events.json expires 21 days after its `as_of`. Update the case
   counts from ECDC or WHO, or end the event's date.
-- IRC programs and the Watchlist expire 180 days after `read`.
+- IRC programs and the Watchlist expire 180 days after `read`. The Watchlist
+  key facts (`watchlist_facts` in irc.json) have their own `read` and the same
+  180 days. The next Watchlist comes out each December: replace the facts then.
 - The camp layer covers 27 countries. Adding more means querying the UNHCR
   geoservices layer country by country.
 

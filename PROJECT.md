@@ -49,7 +49,7 @@ analytics.
 | `data/sites.json` | Camp and IDP site points `[name, ISO3, type, lon, lat]` from UNHCR geoservices | by hand, read 2026-12-15 |
 | `data/events.json` | Crises with date, sourced text, optional `as_of` + `max_age_days`, optional `image` | by hand |
 | `data/routes.json` | IOM irregular migration routes, schematic lines | by hand |
-| `data/irc.json` | IRC programs, 2027 Watchlist, US offices | by hand, read 2026-12-15 |
+| `data/irc.json` | IRC programs, 2027 Watchlist, US offices; `watchlist_facts`, the Watchlist report's key facts, quoted (read 2026-12-16) | by hand, read 2026-12-15 |
 | `data/world-110m.json`, `world-50m.json`, `water.json` | Natural Earth outlines, lakes and rivers | from npm world-atlas and Natural Earth |
 
 Text in `events.json` can hold `{fled:ISO}`, `{idp:ISO}`, `{hosted:ISO}` and
