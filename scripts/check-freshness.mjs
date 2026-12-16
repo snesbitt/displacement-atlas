@@ -14,5 +14,6 @@ for (const e of json("data/events.json").events) if (e.max_age_days) expire(`eve
 for (const r of json("data/routes.json").routes) if (r.max_age_days) expire(`route "${r.id}"`, r.as_of, r.max_age_days);
 expire("UNHCR data (data/unhcr.json)", json("data/unhcr.json").as_of, 400);
 expire("IRC programs (data/irc.json)", json("data/irc.json").read, 180);
+expire("Watchlist key facts (data/irc.json)", (json("data/irc.json").watchlist_facts || {}).read, 180);
 expire("Camp locations (data/sites.json)", json("data/sites.json").read, 400);
 finish("Freshness check", problems);

@@ -297,5 +297,67 @@
   "CZE": "Czechia",
   "COG": "Congo",
   "CIV": "Côte d'Ivoire"
+ },
+ "watchlist_facts": {
+  "title": "2027 Emergency Watchlist",
+  "source": "https://rescue.org/watchlist",
+  "read": "2026-12-16",
+  "population_share": 12,
+  "shares_lead": "of the world's people live in the 20 Watchlist countries, yet they account for",
+  "shares": [
+   {
+    "v": 80,
+    "t": "of people in humanitarian need",
+    "n": "over 189 million people"
+   },
+   {
+    "v": 85,
+    "t": "of the world's internally displaced people"
+   },
+   {
+    "v": 69,
+    "t": "of the world's refugees, by place of origin"
+   },
+   {
+    "v": 41,
+    "t": "of people living in extreme poverty"
+   },
+   {
+    "v": 70,
+    "t": "of people facing crisis hunger or worse (IPC 3+)",
+    "n": "176 million people"
+   },
+   {
+    "v": 87,
+    "t": "of people facing emergency hunger (IPC 4)"
+   },
+   {
+    "v": 100,
+    "t": "of people facing catastrophic hunger (IPC 5)"
+   }
+  ],
+  "headline": [
+   {
+    "v": "65",
+    "t": "armed conflicts across 35 countries, more than double the number in 2010"
+   },
+   {
+    "v": "$16.1B",
+    "t": "received of the $35 billion the 2026 global humanitarian appeal needed, by December 2026"
+   }
+  ],
+  "more": [
+   "Wars with more than 1,000 battle deaths a year have more than tripled since 2010, from 4 to 13.",
+   "Wars that ended in the 2020s lasted 27 years on average, compared with 17 in the 2010s.",
+   "No civil war has ended in a peace agreement since 2020, compared with 13 in the 1990s.",
+   "U.N. Security Council permanent members cast nearly three times as many vetoes in the decade since 2016 as in the decade before.",
+   "78,633 peacekeepers were deployed at the end of 2025, half the 2016 level and the lowest since 2000.",
+   "9 in 10 people who experienced conflict-related sexual violence in 2026 were in Watchlist countries.",
+   "Health care is attacked more than four times a day, and Watchlist countries are the worst affected.",
+   "97% of recorded small-drone attacks on civilians since 2018 took place in Watchlist countries.",
+   "Air and drone strikes caused 26% of conflict deaths in the top 10 Watchlist countries in 2026, but 44% of civilian deaths.",
+   "El Niño-driven weather failure across critical breadbaskets threatens up to 60% of the world's calories.",
+   "Global military spending reached $2.9 trillion while the 2026 humanitarian appeal received $16.1 billion."
+  ]
  }
 }

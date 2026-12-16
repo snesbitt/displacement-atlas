@@ -15,4 +15,13 @@ const ids = ev.map(e => e.id); if (new Set(ids).size !== ids.length) p.push("eve
 for (const r of json("data/routes.json").routes) { if (!r.source) p.push(`route ${r.id} has no source`); if (!(r.points || []).length) p.push(`route ${r.id} has no points`) }
 const irc = json("data/irc.json");
 for (const k of ["programs", "watchlist_2027", "us_offices"]) if (!Array.isArray(irc[k]) || !irc[k].length) p.push(`irc.json ${k} is empty`);
+const kf = irc.watchlist_facts;
+if (!kf) p.push("irc.json has no watchlist_facts");
+else {
+  if (!/^https:\/\/(www\.)?rescue\.org\//.test(kf.source || "")) p.push("watchlist_facts needs a rescue.org source");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(kf.read || "")) p.push("watchlist_facts needs a read date");
+  if (!(kf.population_share > 0 && kf.population_share < 100)) p.push("watchlist_facts.population_share must be a percentage");
+  for (const f of kf.shares || []) if (!(Number.isFinite(f.v) && f.v >= 0 && f.v <= 100) || !f.t) p.push(`watchlist fact "${f.t || "?"}" needs a percentage from 0 to 100 and a text`);
+  for (const k of ["shares", "headline", "more"]) if (!Array.isArray(kf[k]) || !kf[k].length) p.push(`watchlist_facts.${k} is empty`);
+}
 finish("Data integrity check", p);
