@@ -1,6 +1,6 @@
 # Displacement Atlas: Project Charter
 
-**v1 · 2026-12-15.** Source of truth for scope, hard rules, the data model and
+**v2 · 2026-12-16.** Source of truth for scope, hard rules, the data model and
 the QA checklist. When this file and CLAUDE.md disagree about scope, this file
 wins. Read both before changing anything.
 
@@ -11,7 +11,7 @@ Two views: World (all displacement) and IRC (where the International Rescue
 Committee serves clients). A timeline and a Stories index cover the crises
 behind the numbers from 2011 to 2026.
 
-Part of Susan's agentic portfolio. Follows the portfolio conventions: static
+The fifth tool on The Agentic Portfolio hub (theagenticportfolio.org). Follows the portfolio conventions: static
 HTML, CSS and one JS file, no build step, GitHub to Netlify, no accounts, no
 analytics.
 
@@ -19,7 +19,8 @@ analytics.
 
 1. Never push to `main` from a Claude session. Commit, then hand Susan the push command.
 2. A job that writes is never a job that checks. `test.yml` only reads.
-   `refresh-unhcr.yml` only writes, and only to a pull request.
+   `refresh-unhcr.yml` only writes, and only to a pull request. The weekly
+   Claude review only reads and reports.
 3. Never show an estimate as data. Never fill a gap with a plausible number.
    A dated figure past its `max_age_days` fails `npm test`.
 4. Publish nothing partial. `build-unhcr.mjs` stops and writes nothing on any gap.
@@ -61,6 +62,12 @@ Fonts: Newsreader and DM Sans, self-hosted (SIL OFL). This departs from the
 house Lora because the atlas follows The Human Atlas's pairing, at Susan's
 request on 2026-12-15. Icons: Lucide (ISC), inlined.
 
+## Scheduled jobs
+
+See CLAUDE.md, "What runs on a schedule". Adding or changing one means
+updating that table, the About and Guide pages, and the cadence check in
+`check-content-drift.mjs` in the same commit.
+
 ## QA checklist
 
 - `npm test` passes.
@@ -70,4 +77,8 @@ request on 2026-12-15. Icons: Lucide (ISC), inlined.
 
 ## Changelog
 
+- **v2 · 2026-12-16.** On GitHub and the portfolio hub. UNHCR refresh runs
+  every Monday and opens a pull request only when a newer release exists.
+  Weekly Claude review of hand-kept layers, report only. Cadence claims on
+  the pages are now checked against the crons.
 - **v1 · 2026-12-15.** First charter. Repo created from the artifact build.
