@@ -1,0 +1,246 @@
+{
+ "updated": "2026-12-15",
+ "events": [
+  {
+   "id": "syria",
+   "type": "conflict",
+   "year": 2011,
+   "date": "March 2011",
+   "title": "War in Syria begins",
+   "lonlat": [
+    38.3,
+    35.2
+   ],
+   "country": "SYR",
+   "text": "Thirteen years of war made Syrians one of the largest displaced populations. At mid-2026 {fled:SYR} Syrians were abroad and {idp:SYR} displaced inside Syria, even as returns grew after the fall of the Assad government in December 2024.",
+   "source": "UNHCR mid-2026"
+  },
+  {
+   "id": "ebola14",
+   "type": "disease",
+   "year": 2014,
+   "date": "2014 to 2016",
+   "title": "West Africa Ebola epidemic",
+   "lonlat": [
+    -10.8,
+    8.6
+   ],
+   "country": "LBR",
+   "text": "The largest Ebola epidemic before 2026 spread through Guinea, Liberia and Sierra Leone: about 28,600 cases and 11,325 deaths, closing borders and schools across the region.",
+   "source": "WHO"
+  },
+  {
+   "id": "ven",
+   "type": "exodus",
+   "year": 2015,
+   "date": "2015 onward",
+   "title": "Venezuelan exodus",
+   "lonlat": [
+    -66.6,
+    7.6
+   ],
+   "country": "VEN",
+   "text": "Economic collapse drove the largest exodus in Latin America's recent history. At mid-2026 {fled:VEN} Venezuelans were counted abroad, {route:VEN>COL} of them in Colombia, the busiest route on this map.",
+   "source": "UNHCR mid-2026"
+  },
+  {
+   "id": "rohingya",
+   "type": "conflict",
+   "year": 2017,
+   "date": "August 2017",
+   "title": "Rohingya flee Myanmar",
+   "lonlat": [
+    92.6,
+    20.9
+   ],
+   "country": "MMR",
+   "text": "Military violence in Rakhine State drove more than 700,000 Rohingya into Bangladesh within months. Kutupalong near Cox's Bazar became one of the largest camp complexes on Earth; its 34 numbered camps are dotted on this map.",
+   "source": "UNHCR"
+  },
+  {
+   "id": "tigray",
+   "type": "conflict",
+   "year": 2020,
+   "date": "November 2020",
+   "title": "War in Tigray",
+   "lonlat": [
+    39.5,
+    13.6
+   ],
+   "country": "ETH",
+   "text": "The war in Tigray, then fighting in Amhara and Oromia, uprooted millions in northern Ethiopia. At mid-2026 {idp:ETH} people were displaced inside Ethiopia, which also hosts {hosted:ETH} people from abroad, many from South Sudan.",
+   "source": "UNHCR mid-2026"
+  },
+  {
+   "id": "afg",
+   "type": "conflict",
+   "year": 2021,
+   "date": "August 2021",
+   "title": "Taliban take Kabul",
+   "lonlat": [
+    69.2,
+    34.5
+   ],
+   "country": "AFG",
+   "text": "The collapse of the Afghan government added to four decades of displacement. At mid-2026 {fled:AFG} Afghans were abroad, mostly in Iran and Pakistan, and {idp:AFG} displaced at home, while both neighbours pushed large-scale returns.",
+   "source": "UNHCR mid-2026"
+  },
+  {
+   "id": "mmrcoup",
+   "type": "conflict",
+   "year": 2021,
+   "date": "February 2021",
+   "title": "Military coup in Myanmar",
+   "lonlat": [
+    96.1,
+    19.8
+   ],
+   "country": "MMR",
+   "text": "The coup reignited civil war across Myanmar. At mid-2026 {idp:MMR} people were displaced inside the country, including the Kachin and Rakhine sites dotted on this map, and {fled:MMR} were abroad, most of them Rohingya in Bangladesh.",
+   "source": "UNHCR mid-2026"
+  },
+  {
+   "id": "ukr",
+   "type": "conflict",
+   "year": 2022,
+   "date": "24 February 2022",
+   "title": "Russia invades Ukraine",
+   "lonlat": [
+    31.2,
+    49
+   ],
+   "country": "UKR",
+   "text": "Russia's full-scale invasion caused Europe's fastest displacement since the Second World War. At mid-2026 {fled:UKR} Ukrainians were abroad, led by Germany and Poland, and {idp:UKR} displaced inside Ukraine.",
+   "source": "UNHCR mid-2026"
+  },
+  {
+   "id": "sahel",
+   "type": "conflict",
+   "year": 2022,
+   "date": "2022 onward",
+   "title": "Sahel violence spreads",
+   "lonlat": [
+    -1.5,
+    12.4
+   ],
+   "country": "BFA",
+   "text": "Armed groups and military takeovers in Burkina Faso, Mali and Niger pushed displacement across the central Sahel. At mid-2026 {idp:BFA} people were displaced inside Burkina Faso alone.",
+   "source": "UNHCR mid-2026"
+  },
+  {
+   "id": "pakflood",
+   "type": "disaster",
+   "year": 2022,
+   "date": "August 2022",
+   "title": "Floods submerge Pakistan",
+   "lonlat": [
+    68.4,
+    26.5
+   ],
+   "country": "PAK",
+   "text": "Record monsoon floods covered about a third of Pakistan and affected some 33 million people, displacing millions for months. Pakistan also hosts about a million Afghans, many in the refugee villages dotted across Khyber Pakhtunkhwa.",
+   "source": "Government of Pakistan, UN"
+  },
+  {
+   "id": "quake",
+   "type": "disaster",
+   "year": 2023,
+   "date": "6 February 2023",
+   "title": "Türkiye and Syria earthquakes",
+   "lonlat": [
+    37.2,
+    37.4
+   ],
+   "country": "TUR",
+   "text": "Two earthquakes killed more than 50,000 people across southern Türkiye and northwest Syria, in a region home to millions of Syrian refugees and displaced people. Türkiye still hosts {hosted:TUR} people from abroad.",
+   "source": "UN, UNHCR mid-2026"
+  },
+  {
+   "id": "sudan",
+   "type": "conflict",
+   "year": 2023,
+   "date": "15 April 2023",
+   "title": "War erupts in Sudan",
+   "lonlat": [
+    32.5,
+    15.6
+   ],
+   "country": "SDN",
+   "text": "Fighting between the army and the Rapid Support Forces created the world's largest displacement crisis. At mid-2026 {idp:SDN} people were displaced inside Sudan, the most of any country, and {fled:SDN} had fled abroad, mainly to Chad, Egypt, South Sudan and Libya.",
+   "source": "UNHCR mid-2026"
+  },
+  {
+   "id": "gaza",
+   "type": "conflict",
+   "year": 2023,
+   "date": "October 2023",
+   "title": "War in Gaza",
+   "lonlat": [
+    34.4,
+    31.4
+   ],
+   "country": "PSE",
+   "text": "After the 7 October attacks, Israel's military campaign displaced about 1.9 million people, roughly nine in ten of Gaza's population, many of them several times. Palestine refugees fall under UNRWA, so they are not drawn as routes here.",
+   "source": "UNRWA"
+  },
+  {
+   "id": "haiti",
+   "type": "conflict",
+   "year": 2024,
+   "date": "2024",
+   "title": "Gangs overrun Port-au-Prince",
+   "lonlat": [
+    -72.3,
+    18.55
+   ],
+   "country": "HTI",
+   "text": "Armed gangs took control of most of the capital and pushed outward. At mid-2026 {idp:HTI} Haitians were displaced inside the country.",
+   "source": "UNHCR mid-2026"
+  },
+  {
+   "id": "goma",
+   "type": "conflict",
+   "year": 2025,
+   "date": "January 2025",
+   "title": "M23 seizes Goma",
+   "lonlat": [
+    29.2,
+    -1.7
+   ],
+   "country": "COD",
+   "text": "The fall of Goma and Bukavu in eastern DR Congo emptied displacement camps and pushed new waves across borders. At mid-2026 {idp:COD} people were displaced inside DR Congo.",
+   "source": "UNHCR mid-2026"
+  },
+  {
+   "id": "fasher",
+   "type": "conflict",
+   "year": 2025,
+   "date": "October 2025",
+   "title": "El Fasher falls",
+   "lonlat": [
+    25.35,
+    13.6
+   ],
+   "country": "SDN",
+   "text": "The Rapid Support Forces took El Fasher, the last army stronghold in Darfur, after an 18-month siege. Tens of thousands fled on foot to Tawila and across the border into Chad, where camps along the frontier are dotted on this map.",
+   "source": "IOM DTM, UNHCR"
+  },
+  {
+   "id": "ebola26",
+   "type": "disease",
+   "year": 2026,
+   "date": "15 May 2026",
+   "title": "Ebola returns to DR Congo and Uganda",
+   "lonlat": [
+    30.25,
+    1.56
+   ],
+   "country": "COD",
+   "text": "A Bundibugyo-strain Ebola outbreak in Ituri was declared a public health emergency of international concern. By 8 December 2026 DR Congo had confirmed 12,956 cases and 6,445 deaths across eight provinces; Uganda had reported 20 cases. It is centred on some of the most displaced areas in the world.",
+   "source": "WHO, ECDC 10 Dec 2026",
+   "as_of": "2026-12-08",
+   "max_age_days": 21,
+   "note": "Case and death counts are an ongoing tally. Refresh from the latest ECDC or WHO update, or the freshness check fails."
+  }
+ ]
+}

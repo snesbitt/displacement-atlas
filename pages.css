@@ -1,0 +1,31 @@
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'DM Sans';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/dm-sans-latin-600-normal.woff2) format('woff2')}
+:root{--paper:#f4f1ea;--ink:#1f2a30;--mute:#5b676d;--accent:#c4472a;--rule:#ddd6c8;--teal:#24505f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 'DM Sans',system-ui,sans-serif}
+nav{display:flex;gap:22px;align-items:center;padding:18px 28px;border-bottom:1px solid var(--rule);font-size:15px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-weight:600}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+nav .home{font:600 21px 'Newsreader',serif;color:var(--ink);margin-right:auto}
+main{max-width:720px;margin:0 auto;padding:44px 24px 80px}
+.kick{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px}
+h1{font:600 44px/1.1 'Newsreader',serif;margin:0 0 18px}
+h2{font:600 28px/1.2 'Newsreader',serif;margin:44px 0 10px}
+h3{font-size:17px;margin:28px 0 6px}
+a{color:var(--teal)}
+.lede{font-size:20px;color:#36434a}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+code,pre{font:14px/1.5 ui-monospace,Menlo,monospace;background:#ebe5d8;border-radius:6px}
+code{padding:1px 5px}
+pre{padding:14px 16px;overflow:auto;white-space:pre-wrap}
+.phase{border-top:1px solid var(--rule);padding:22px 0 6px}
+.phase .st{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;padding:2px 9px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.st.live{background:#2a9d8f;color:#fff}.st.future{background:#e6dfd0;color:#4b5559}
+.phase h2{margin:4px 0 4px}
+footer{max-width:720px;margin:0 auto;padding:0 24px 40px;color:var(--mute);font-size:14px}

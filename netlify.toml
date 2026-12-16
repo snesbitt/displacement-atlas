@@ -1,0 +1,76 @@
+[build]
+  publish = "."
+  ignore = "bash scripts/netlify-ignore.sh"
+
+# Serve files byte for byte. Netlify's pretty-URL rewriting changes every
+# page's links, which made check-deploy-fresh fail on a correct deploy
+# (2026-12-16).
+[build.processing]
+  skip_processing = true
+[build.processing.html]
+  pretty_urls = false
+
+# The repo root is served as-is. Block internal files: notes, tooling, tests.
+# data/ stays public on purpose: the page reads it.
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/PROJECT.md"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README.md"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package.json"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/scripts/*"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tests/*"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.github/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "interest-cohort=()"
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=600, must-revalidate"
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

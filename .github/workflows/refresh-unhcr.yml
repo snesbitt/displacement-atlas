@@ -1,0 +1,43 @@
+name: Refresh UNHCR data
+
+# Writes. Run by hand when UNHCR publishes a new release. It rebuilds
+# data/unhcr.json and opens a pull request. It never pushes to main and never
+# publishes: a person reviews the numbers, updates About and the Roadmap, and
+# merges. The read-only checks in test.yml then run on the pull request.
+on:
+  workflow_dispatch:
+    inputs:
+      year: { description: "Release year, e.g. 2026", required: true }
+      period: { description: "mid-year or end-year", required: true }
+      prev_year: { description: "Year of the release before, e.g. 2026", required: true }
+      prev_period: { description: "mid-year or end-year", required: true }
+      as_of: { description: "Data date, YYYY-MM-DD", required: true }
+      published: { description: "Publication date, YYYY-MM-DD", required: true }
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild data/unhcr.json (stops and writes nothing on any gap)
+        run: >
+          node scripts/build-unhcr.mjs --year "${{ inputs.year }}" --period "${{ inputs.period }}"
+          --prev-year "${{ inputs.prev_year }}" --prev-period "${{ inputs.prev_period }}"
+          --as-of "${{ inputs.as_of }}" --published "${{ inputs.published }}"
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/unhcr-${{ inputs.year }}-${{ inputs.period }}
+          commit-message: "data/unhcr.json: UNHCR ${{ inputs.period }} ${{ inputs.year }}"
+          title: "UNHCR ${{ inputs.period }} ${{ inputs.year }} data"
+          body: >
+            Rebuilt by the Refresh UNHCR data workflow. The content drift check
+            will fail until About and the Roadmap state the new figures. Update
+            them in this branch, check the totals against UNHCR's own release,
+            then merge.

@@ -1,0 +1,13 @@
+{
+  "name": "displacement-atlas",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node scripts/check-data.mjs && node scripts/check-content-drift.mjs && node scripts/check-copy.mjs && node scripts/check-freshness.mjs && node tests/atlas.test.mjs",
+    "check:deploy": "node scripts/check-deploy-fresh.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "build:unhcr": "node scripts/build-unhcr.mjs",
+    "serve": "python3 -m http.server 8000"
+  }
+}

@@ -1,0 +1,301 @@
+{
+ "read": "2026-12-15",
+ "source": "https://www.rescue.org/where-we-work",
+ "watchlist_source": "https://rescue.org/watchlist",
+ "programs": [
+  "BFA",
+  "BDI",
+  "CMR",
+  "CAF",
+  "TCD",
+  "CIV",
+  "COD",
+  "ETH",
+  "KEN",
+  "LBR",
+  "LBY",
+  "MLI",
+  "NER",
+  "NGA",
+  "SOM",
+  "SSD",
+  "SDN",
+  "TZA",
+  "UGA",
+  "ZWE",
+  "AFG",
+  "BGD",
+  "MYS",
+  "MMR",
+  "PAK",
+  "THA",
+  "COL",
+  "ECU",
+  "SLV",
+  "HND",
+  "MEX",
+  "PER",
+  "VEN",
+  "HTI",
+  "DEU",
+  "GRC",
+  "ITA",
+  "POL",
+  "UKR",
+  "IRQ",
+  "JOR",
+  "LBN",
+  "SYR",
+  "YEM",
+  "PSE"
+ ],
+ "watchlist_2027": [
+  "SDN",
+  "YEM",
+  "ETH",
+  "SSD",
+  "PSE",
+  "COD",
+  "HTI",
+  "LBN",
+  "MMR",
+  "SOM",
+  "AFG",
+  "BFA",
+  "CMR",
+  "CAF",
+  "TCD",
+  "COL",
+  "MLI",
+  "NER",
+  "NGA",
+  "UKR"
+ ],
+ "us_offices": [
+  {
+   "city": "Abilene, TX",
+   "lonlat": [
+    -99.73,
+    32.45
+   ]
+  },
+  {
+   "city": "Atlanta, GA",
+   "lonlat": [
+    -84.39,
+    33.75
+   ]
+  },
+  {
+   "city": "Baltimore, MD",
+   "lonlat": [
+    -76.61,
+    39.29
+   ]
+  },
+  {
+   "city": "Boise, ID",
+   "lonlat": [
+    -116.2,
+    43.62
+   ]
+  },
+  {
+   "city": "Charlottesville, VA",
+   "lonlat": [
+    -78.48,
+    38.03
+   ]
+  },
+  {
+   "city": "Dallas, TX",
+   "lonlat": [
+    -96.8,
+    32.78
+   ]
+  },
+  {
+   "city": "Denver, CO",
+   "lonlat": [
+    -104.99,
+    39.74
+   ]
+  },
+  {
+   "city": "Des Moines, IA",
+   "lonlat": [
+    -93.61,
+    41.59
+   ]
+  },
+  {
+   "city": "Elizabeth, NJ",
+   "lonlat": [
+    -74.21,
+    40.66
+   ]
+  },
+  {
+   "city": "Iowa City, IA",
+   "lonlat": [
+    -91.53,
+    41.66
+   ]
+  },
+  {
+   "city": "Los Angeles, CA",
+   "lonlat": [
+    -118.24,
+    34.05
+   ]
+  },
+  {
+   "city": "Louisville, KY",
+   "lonlat": [
+    -85.76,
+    38.25
+   ]
+  },
+  {
+   "city": "Miami, FL",
+   "lonlat": [
+    -80.19,
+    25.76
+   ]
+  },
+  {
+   "city": "Missoula, MT",
+   "lonlat": [
+    -114,
+    46.87
+   ]
+  },
+  {
+   "city": "New York, NY",
+   "lonlat": [
+    -74,
+    40.71
+   ]
+  },
+  {
+   "city": "Oakland, CA",
+   "lonlat": [
+    -122.27,
+    37.8
+   ]
+  },
+  {
+   "city": "Phoenix, AZ",
+   "lonlat": [
+    -112.07,
+    33.45
+   ]
+  },
+  {
+   "city": "Richmond, VA",
+   "lonlat": [
+    -77.44,
+    37.54
+   ]
+  },
+  {
+   "city": "Sacramento, CA",
+   "lonlat": [
+    -121.49,
+    38.58
+   ]
+  },
+  {
+   "city": "Salt Lake City, UT",
+   "lonlat": [
+    -111.89,
+    40.76
+   ]
+  },
+  {
+   "city": "San Diego, CA",
+   "lonlat": [
+    -117.16,
+    32.72
+   ]
+  },
+  {
+   "city": "San Jose, CA",
+   "lonlat": [
+    -121.89,
+    37.34
+   ]
+  },
+  {
+   "city": "Seattle, WA",
+   "lonlat": [
+    -122.33,
+    47.61
+   ]
+  },
+  {
+   "city": "Silver Spring, MD",
+   "lonlat": [
+    -77.03,
+    38.99
+   ]
+  },
+  {
+   "city": "Spokane, WA",
+   "lonlat": [
+    -117.43,
+    47.66
+   ]
+  },
+  {
+   "city": "Tallahassee, FL",
+   "lonlat": [
+    -84.28,
+    30.44
+   ]
+  },
+  {
+   "city": "Tucson, AZ",
+   "lonlat": [
+    -110.97,
+    32.22
+   ]
+  },
+  {
+   "city": "Turlock, CA",
+   "lonlat": [
+    -120.85,
+    37.49
+   ]
+  },
+  {
+   "city": "Wichita, KS",
+   "lonlat": [
+    -97.34,
+    37.69
+   ]
+  }
+ ],
+ "short_names": {
+  "USA": "United States",
+  "GBR": "United Kingdom",
+  "COD": "DR Congo",
+  "CAF": "Central African Rep.",
+  "IRN": "Iran",
+  "SYR": "Syria",
+  "VEN": "Venezuela",
+  "TZA": "Tanzania",
+  "RUS": "Russia",
+  "PSE": "Palestine",
+  "BOL": "Bolivia",
+  "MDA": "Moldova",
+  "KOR": "South Korea",
+  "LAO": "Laos",
+  "VNM": "Viet Nam",
+  "TUR": "Türkiye",
+  "NLD": "Netherlands",
+  "CZE": "Czechia",
+  "COG": "Congo",
+  "CIV": "Côte d'Ivoire"
+ }
+}

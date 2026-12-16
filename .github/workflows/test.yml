@@ -1,0 +1,42 @@
+name: Checks
+
+# Read-only. These jobs check; none of them writes to the repo.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Mondays 18:00 UTC (10:00 Pacific in winter). Catches figures that pass
+    # their expiry date on a week with no commits, and a live site that has
+    # stopped matching the repo.
+    - cron: "0 18 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Data, figures, copy, freshness and page tests
+        run: npm test
+
+  live:
+    needs: test
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Live site serves this commit
+        run: npm run check:deploy
+      - name: Smoke test the live site
+        run: npm run smoke

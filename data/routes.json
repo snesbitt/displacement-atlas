@@ -1,0 +1,192 @@
+{
+ "updated": "2026-12-15",
+ "note": "Lines are schematic. Figures are IOM, as reported in the linked articles.",
+ "routes": [
+  {
+   "id": "cmed",
+   "title": "Central Mediterranean",
+   "mode": "sea",
+   "points": [
+    [
+     12.1,
+     32.9
+    ],
+    [
+     12.3,
+     34.2
+    ],
+    [
+     12.6,
+     35.5
+    ]
+   ],
+   "text": "Libya and Tunisia to Italy. Sea arrivals fell by more than half in 2026, but at least 996 people died or went missing on this route by mid-September, up from 844 a year earlier.",
+   "source": "IOM, Sep 2026",
+   "as_of": "2026-09-17"
+  },
+  {
+   "id": "emed",
+   "title": "Eastern Mediterranean",
+   "mode": "sea",
+   "points": [
+    [
+     23.9,
+     32.1
+    ],
+    [
+     24.4,
+     33.6
+    ],
+    [
+     24.9,
+     35.1
+    ]
+   ],
+   "text": "Eastern Libya to Crete, and Türkiye to the Greek islands. Deaths rose to 417 by mid-September 2026, from 284 a year earlier, many in shipwrecks near Crete.",
+   "source": "IOM, Sep 2026",
+   "as_of": "2026-09-17"
+  },
+  {
+   "id": "emed2",
+   "title": "Eastern Mediterranean",
+   "mode": "sea",
+   "points": [
+    [
+     27.2,
+     38.4
+    ],
+    [
+     26.6,
+     39.1
+    ]
+   ],
+   "text": "Türkiye to the Greek islands, part of the Eastern Mediterranean route. Deaths on the route rose to 417 by mid-September 2026.",
+   "source": "IOM, Sep 2026",
+   "as_of": "2026-09-17"
+  },
+  {
+   "id": "atl",
+   "title": "Atlantic route to the Canary Islands",
+   "mode": "sea",
+   "points": [
+    [
+     -17.4,
+     14.7
+    ],
+    [
+     -18.6,
+     19.5
+    ],
+    [
+     -17,
+     23.7
+    ],
+    [
+     -15.6,
+     27.9
+    ]
+   ],
+   "text": "Senegal, Mauritania and Western Sahara to the Canaries. Arrivals fell 78% in January to April 2026, yet 879 people died or went missing on routes to Spain by mid-September.",
+   "source": "IOM, Aug and Sep 2026",
+   "as_of": "2026-09-17"
+  },
+  {
+   "id": "wmed",
+   "title": "Western Mediterranean",
+   "mode": "sea",
+   "points": [
+    [
+     -0.6,
+     35.7
+    ],
+    [
+     -1.5,
+     36.3
+    ],
+    [
+     -2.4,
+     36.8
+    ]
+   ],
+   "text": "Algeria and Morocco to mainland Spain. Arrivals rose 66% to 5,647 in January to April 2026 as boats shifted away from the Atlantic.",
+   "source": "IOM, Aug 2026",
+   "as_of": "2026-08-12"
+  },
+  {
+   "id": "east",
+   "title": "Eastern Route",
+   "mode": "sea",
+   "points": [
+    [
+     43.3,
+     11.95
+    ],
+    [
+     43.45,
+     12.7
+    ],
+    [
+     44.5,
+     14.8
+    ],
+    [
+     45.5,
+     17
+    ]
+   ],
+   "text": "From the Horn of Africa across the Gulf of Aden through Yemen toward Saudi Arabia, one of the busiest and deadliest migration corridors, used mostly by Ethiopians.",
+   "source": "IOM"
+  },
+  {
+   "id": "dar",
+   "title": "Darién Gap",
+   "mode": "land",
+   "points": [
+    [
+     -76.8,
+     8.4
+    ],
+    [
+     -77.4,
+     8.1
+    ],
+    [
+     -78,
+     8.5
+    ],
+    [
+     -79.5,
+     9
+    ]
+   ],
+   "text": "The jungle crossing from Colombia into Panama carried hundreds of thousands north toward the United States in 2023, then all but stopped in 2025 as US border policy tightened.",
+   "source": "IOM, Panama migration authority"
+  },
+  {
+   "id": "and",
+   "title": "Andaman Sea",
+   "mode": "sea",
+   "points": [
+    [
+     92,
+     20.9
+    ],
+    [
+     93.5,
+     15
+    ],
+    [
+     95.3,
+     8
+    ],
+    [
+     95.3,
+     5.6
+    ]
+   ],
+   "text": "Rohingya boats leave Bangladesh and Myanmar for Indonesia and Malaysia. About 900 Rohingya died at sea in 2025, according to IOM.",
+   "source": "IOM, Aug 2026",
+   "as_of": "2026-08-12"
+  }
+ ]
+}

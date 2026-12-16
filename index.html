@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Displacement atlas 2026</title>
+<meta name="claude:search" content="An interactive globe of forced displacement at mid-2026: moving dots show people travelling the largest refugee routes, countries are shaded by internal displacement, and camps, migration routes and conflict, disease and disaster markers sit on a calm teal globe. World and Layers menus switch between an overall view and a view of the International Rescue Committee's country programs, and a timeline plays the crises from 2011 to 2026. Like a modern data atlas or flow map.">
+<link rel="stylesheet" href="atlas.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f4f1ea">
+</head>
+<body>
+<div id="load">Opening the atlas…</div>
+<svg id="map" role="img" aria-label="Globe of displacement routes, camps and crisis events"></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="tl" class="box">
+ <div><button class="mb" id="bw" aria-haspopup="true" aria-expanded="false"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg><span class="l" id="wl">World</span><svg class="lu ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+  <div class="menu box" id="mw" role="menu">
+   <h4>View</h4>
+   <button class="opt" role="menuitemradio" id="v-overall" aria-checked="true"><span class="dot"></span>World: all displacement</button>
+   <button class="opt" role="menuitemradio" id="v-irc" aria-checked="false"><span class="dot"></span>IRC: where it serves clients</button>
+   <h4>Find</h4>
+   <div class="search"><input id="q" type="search" placeholder="A country, event or route" aria-label="Search a country, event or route" autocomplete="off"></div>
+   <div id="hits"></div>
+  </div></div>
+ <div><button class="mb" id="bl" aria-haspopup="true" aria-expanded="false"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg><span class="l">Layers</span><svg class="lu ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+  <div class="menu box" id="ml" role="menu"><h4>Show on the map</h4><div id="lays"></div></div></div>
+ <div><button class="mb" id="bst"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg><span class="l">Stories</span></button></div>
+ <div><button class="mb" id="bm" aria-haspopup="true" aria-expanded="false"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /></svg><span class="l">More</span><svg class="lu ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+  <div class="menu box" id="mm" role="menu"><button class="opt" id="bhelp" role="menuitem"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg>Help and keys</button><button class="opt" id="bsrc" role="menuitem"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg>Sources and credits</button><a class="opt" href="about.html" role="menuitem"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>About</a><a class="opt" href="guide.html" role="menuitem"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>Guide</a><a class="opt" href="roadmap.html" role="menuitem"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13v8" /> <path d="M12 3v3" /> <path d="M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" /></svg>Roadmap</a></div></div>
+</div>
+<div id="zs">
+ <div class="box"><button id="zin" aria-label="Zoom in"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><button id="zout" aria-label="Zoom out"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button></div>
+ <div class="box"><button id="zre" aria-label="Reset view"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><line x1="2" x2="5" y1="12" y2="12" /> <line x1="19" x2="22" y1="12" y2="12" /> <line x1="12" x2="12" y1="2" y2="5" /> <line x1="12" x2="12" y1="19" y2="22" /> <circle cx="12" cy="12" r="7" /> <circle cx="12" cy="12" r="3" /></svg></button><button id="zproj" aria-label="Switch to flat map"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></svg></button></div>
+</div>
+<div id="legend"></div>
+<div id="time" class="box">
+ <button id="play" aria-label="Play the events timeline"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></button>
+ <div class="yrb"><button id="yr" aria-label="Type a year">2026</button><span id="cap">Data as of mid-2026</span></div>
+ <button id="spd" aria-label="Playback speed">1×</button>
+ <div class="track" id="track"><svg id="spark" preserveAspectRatio="none" aria-hidden="true"></svg><div class="rail"></div><div class="fillr" id="fillr"></div><input id="yrin" type="range" min="2011" max="2026" step="1" value="2026" aria-label="Year"></div>
+</div>
+<section id="card" class="box" aria-live="polite"></section>
+<button id="reopen" class="box">Story</button>
+<div id="tip"></div>
+<div id="help" class="dlg" role="dialog" aria-modal="true" aria-labelledby="helph"><div class="box">
+ <button class="pill" id="helpx" style="float:right">Close</button>
+ <h2 id="helph">Exploring the atlas</h2>
+ <p>Drag the globe to turn it. Scroll or pinch to zoom. Select a country, route, camp bubble or marker to open it in the side card.</p>
+ <h3>Move through time</h3>
+ <p>The line along the bottom shows how many people were forcibly displaced each year. Drag along it to move through the years, or select the large year to type one. Play steps through the crises in order. The moving dots and shading always show mid-2026.</p>
+ <h3>Read a story</h3>
+ <p>Stories lists every crisis in order. Filter by conflict, disease, disaster or exodus. Choose a story, then use Next or Play story. The bars above each title jump between stories.</p>
+ <h3>Switch views</h3>
+ <p>World shows all displacement. IRC shows where the International Rescue Committee serves clients and its 2027 Emergency Watchlist.</p>
+ <h3>Keys</h3>
+ <p><kbd>/</kbd> to search, <kbd>Space</kbd> to play, arrow keys to change the year or story, and <kbd>Esc</kbd> to go back.</p>
+</div></div>
+<div id="srcs" class="dlg" role="dialog" aria-modal="true" aria-labelledby="srch"><div class="box">
+ <button class="pill" id="srcx" style="float:right">Close</button>
+ <h2 id="srch">Sources and notes</h2>
+ <ul>
+  <li>Displacement figures: <a href="https://www.unhcr.org/refugee-statistics/">UNHCR Refugee Data Finder</a>, mid-2026 release (data as of 30 June 2026, published with <a href="https://www.unhcr.org/europe/mid-year-trends">Mid-Year Trends 2026</a> on 17 November 2026), via the <a href="https://datahub.io/core/refugees-by-country">refugees-by-country</a> mirror of the UNHCR API, CC BY 4.0. Full-year 2026 figures are due mid-2027.</li>
+  <li>"Fled abroad" counts refugees, asylum-seekers and other people in need of international protection under UNHCR's mandate. Palestine refugees under UNRWA's mandate (6.0 million) are counted separately and not drawn as routes. Routes show every origin-host pair of 50,000 people or more; 1.8 million people of unknown origin are left off.</li>
+  <li>Internal displacement uses UNHCR's per-country IDP counts (64.9 million). UNHCR's headline estimate of 69.4 million also draws on IDMC figures.</li>
+  <li>Camps and sites: UNHCR <a href="https://im.unhcr.org/geoservices/">Population Reference Points</a> layer, active "Formal settlement" features in the countries with large camp populations, read December 2026. Locations only, no head counts; some countries may be capped at 30 sites.</li>
+  <li>Events: Ebola 2026 from <a href="https://www.afro.who.int/health-topics/ebola-disease/outbreak-drc-26">WHO AFRO</a> and <a href="https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-10">ECDC (10 Dec 2026)</a>; West Africa Ebola from WHO; country displacement figures in event cards are UNHCR mid-2026.</li>
+  <li>Irregular migration routes: IOM figures as reported by <a href="https://www.aljazeera.com/news/2026/9/17/migrant-crossings-to-europe-by-sea-drop-sharply-amid-heightened-risks-iom">Al Jazeera (17 Sep 2026)</a> and <a href="https://www.developmentaid.org/news-stream/post/209645/migrant-deaths-climb-sharply-in-2026-new-un-data-shows">DevelopmentAid (Aug 2026)</a>, from IOM's Missing Migrants Project and Global Overview of Migration Routes. Route lines are schematic.</li>
+  <li>IRC programs: <a href="https://www.rescue.org/where-we-work">rescue.org/where-we-work</a>, read 15 December 2026. Watchlist: <a href="https://rescue.org/watchlist">IRC 2027 Emergency Watchlist</a>. Counts in the IRC view are UNHCR country totals, not IRC client numbers. This page is independent and not produced by the IRC or UNHCR.</li>
+  <li>The line on the timeline adds UNHCR's country totals for each year: people abroad, people displaced at home, and Palestine refugees under UNRWA. It runs from end-2011 to mid-2026. UNHCR's own headline figures also draw on IDMC, so they are higher.</li>
+  <li>Camps and sites in 27 countries. Images are credited on each story.</li>
+  <li>Cartography uses Natural Earth 1:50m countries, lakes and rivers, with 1:110m while the globe moves. Boundaries do not imply endorsement of any claim. Fonts are Newsreader and DM Sans (SIL OFL). Icons by Lucide (ISC). Layout inspired by The Human Atlas.</li>
+ </ul>
+</div></div>
+<script src="vendor/d3.v7.8.5.min.js"></script>
+<script src="vendor/topojson-client.v3.1.0.min.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>

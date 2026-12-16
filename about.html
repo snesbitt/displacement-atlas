@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Displacement Atlas</title>
+<link rel="stylesheet" href="pages.css">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<meta name="theme-color" content="#f4f1ea">
+</head>
+<body>
+<nav><a class="home" href="./">Displacement Atlas</a><a href="about.html" aria-current="page">About</a><a href="guide.html">Guide</a><a href="roadmap.html">Roadmap</a></nav>
+<main>
+<p class="kick">Charter v1 · December 2026</p>
+<h1>About the atlas</h1>
+<p class="lede">A globe of where people were forced from their homes at mid-2026, where they went, and where they are living now. Every figure on it comes from a public source and carries a date.</p>
+
+<h2>What it shows today</h2>
+<p>Moving dots trace every refugee route of 100,000 people or more. One dot stands for 50,000 people. Countries are shaded by how many people are displaced inside them. Camps and settlements sit on top as numbered bubbles, and open into single sites when you zoom in. A timeline adds 17 crises from 2011 to 2026, over a line of how many people were displaced each year. Stories walks through the same crises in order. A layer adds 8 irregular migration routes.</p>
+<p>At mid-2026, 44.3 million people were living outside their own country and 64.9 million were displaced inside it. UNRWA counted a further 6.0 million Palestine refugees.</p>
+
+<h2>Two views</h2>
+<h3>World</h3>
+<p>All displacement in UNHCR's mid-2026 release.</p>
+<h3>IRC</h3>
+<p>Where the International Rescue Committee runs country programs, its 2027 Emergency Watchlist, and its US offices that serve resettled clients. The IRC calls the people it serves clients, and this view does too. Its numbers are UNHCR country totals. They are not IRC client numbers, and the page says so.</p>
+
+<h2>Data</h2>
+<table>
+<tr><th>Layer</th><th>Source</th><th>As of</th></tr>
+<tr><td>Refugees, asylum-seekers, IDPs, routes</td><td>UNHCR Refugee Data Finder, via the datahub.io mirror</td><td>30 Jun 2026, published 17 Nov 2026</td></tr>
+<tr><td>Camps and settlements</td><td>UNHCR geoservices, populated places layer, formal settlements in 27 countries</td><td>Read 15 Dec 2026</td></tr>
+<tr><td>IRC programs, offices</td><td>rescue.org, where we work</td><td>Read 15 Dec 2026</td></tr>
+<tr><td>2027 Emergency Watchlist</td><td>rescue.org/watchlist</td><td>Read 15 Dec 2026</td></tr>
+<tr><td>Crisis events</td><td>WHO, ECDC, UNHCR, UNRWA and others, one source each</td><td>Each event names its own date</td></tr>
+<tr><td>Migration routes</td><td>IOM, as reported in 2026</td><td>Each route names its own date</td></tr>
+</table>
+<p>The camp layer has locations only. UNHCR's layer does not give a population for each site, so the atlas does not show one.</p>
+
+<h2>How it is built</h2>
+<p>Static HTML, one stylesheet and one script, with d3 and topojson served from this site. Data lives in six JSON files in <code>data/</code>. There is no build step, no database and no server code. Map outlines are Natural Earth 1:50m, with lakes and rivers. Fonts are Newsreader and DM Sans (SIL OFL), icons are Lucide (ISC), all served from this site.</p>
+
+<h2>What it won't do</h2>
+<p>It won't estimate a number a source does not publish. When a figure passes its own expiry date, a check fails and the page is not republished until someone updates it.</p>
+<p>It won't track visitors. There are no accounts, no analytics and no cookies.</p>
+<p>It won't present UNHCR totals as IRC client counts.</p>
+</main>
+<footer>Data: UNHCR, IOM, IRC, WHO, ECDC. Cartography: Natural Earth 1:50m. Fonts: Newsreader and DM Sans (SIL OFL). Icons: Lucide (ISC). Layout inspired by The Human Atlas.</footer>
+</body>
+</html>
