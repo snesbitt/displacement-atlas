@@ -153,7 +153,7 @@ function fill(){cty.style('fill',f=>{const c=byId[f.id],base=land(f);if(!c)retur
  .style('stroke',f=>{const c=byId[f.id];return view==='irc'&&c&&watchSet.has(c.i)?'#c2410c':null}).style('stroke-width',f=>{const c=byId[f.id];return view==='irc'&&c&&watchSet.has(c.i)?'1.4px':null})
  .classed('sel',f=>byId[f.id]&&byId[f.id].i===sel);
  fl.classed('dim',d=>sel?!(d.o===sel||d.a===sel):view==='irc'&&!(ircSet.has(d.o)||ircSet.has(d.a)));
- document.getElementById('cap').textContent=(view==='irc'?'IRC view. ':'')+capOf(year)}
+ document.getElementById('cap').textContent=capOf(year)}
 
 Promise.all(['world-50m','water'].map(n=>get('data/'+n+'.json'))).then(([w50,wat])=>{const hi={};topojson.feature(w50,w50.objects.countries).features.forEach(f=>hi[f.id]=f);feats.forEach(f=>{if(hi[f.id])f.hi=hi[f.id]});
  lakes.selectAll('path').data(wat.lakes.features).join('path');rivers.selectAll('path').data(wat.rivers.features).join('path');settle()}).catch(()=>{});
@@ -209,10 +209,10 @@ function summary(){if(!cardOpen)return;
  <p>Its ${IRC.length} country programs reach clients where ${pct(ircHost/T.h)} of people sheltering across borders and ${pct(sum(ircC,'d')/T.d)} of people displaced at home are living. Counts are UNHCR country totals, not IRC client numbers.</p>
  <div class="figs"><div class="fig"><b>${IRC.length}</b><span>country programs</span></div><div class="fig"><b>${WATCH.filter(i=>ircSet.has(i)).length} of ${WATCH.length}</b><span>Watchlist countries with IRC programs</span></div></div>
  <h3>Program countries by displaced people</h3>${bars(ir,ir[0].v,'#e0a800')}
- <h3>2027 Emergency Watchlist</h3><div class="chips">${WATCH.map((i,k)=>`<span class="chip${k<10?' w':''}">${k<10?(k+1)+'. ':''}${esc(nm(i))}</span>`).join('')}</div>`}
+ <h3>2027 Emergency Watchlist</h3><div class="chips">${WATCH.slice(0,10).map((i,k)=>`<span class="chip w">${k+1}. ${esc(nm(i))}</span>`).join('')}${WATCH.length>10?`<span class="chip" title="${esc(WATCH.slice(10).map(nm).join(', '))}">+${WATCH.length-10} more</span>`:''}</div>`}
  else{card.innerHTML=`${xb}<h2><em>${Math.round(T.h/1e6)} million</em> people were living outside their own country at mid-2026</h2>
  <p>${Math.round(T.d/1e6)} million more were displaced inside it. Each moving dot stands for ${fm(PER)} people on a route. Drag the globe, tap a country or marker, or open the timeline.</p>
- <div class="figs"><div class="fig"><b>${(T.h/1e6).toFixed(1)}M</b><span>fled abroad</span></div><div class="fig"><b>${(T.d/1e6).toFixed(1)}M</b><span>displaced at home</span></div><div class="fig"><b>${(T.u/1e6).toFixed(1)}M</b><span>Palestine refugees under UNRWA</span></div><div class="fig"><b>${((T.h-T.p)/1e6).toFixed(1)}M</b><span>change abroad since end-2025</span></div></div>
+ <div class="figs"><div class="fig"><b>${(T.h/1e6).toFixed(1)}M</b><span>fled abroad</span></div><div class="fig"><b>${(T.d/1e6).toFixed(1)}M</b><span>displaced at home</span></div><div class="fig"><b>${(T.u/1e6).toFixed(1)}M</b><span>Palestine refugees under UNRWA</span></div><div class="fig"><b>${(Math.abs(T.h-T.p)/1e6).toFixed(1)}M</b><span>${T.h<T.p?'fewer':'more'} abroad than at end-2025</span></div></div>
  <h3>Busiest routes</h3>${bars(topR.map(f=>({l:nm(f.o)+' → '+nm(f.a),v:f.v})),topR[0].v,'#ff7a50')}
  <h3>Most displaced at home</h3>${bars(topI.map(c=>({l:c.n,v:c.d})),topI[0].d,'#e07a5f')}`}
  wire(false)}
