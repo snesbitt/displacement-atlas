@@ -87,7 +87,7 @@ const dots=[];flows.forEach((f,k)=>{const n=Math.max(2,Math.round(f.v/PER));for(
 const mdots=[];migs.forEach(m=>{for(let j=0;j<10;j++)mdots.push({m,ph:j/10})});
 const at=(m,t)=>{let d=t*m.tot;for(const s of m.seg){if(d<=s.len)return s.ip(s.len?d/s.len:0);d-=s.len}return m.pts[m.pts.length-1]};
 
-const L={flow:1,idp:1,camp:1,ids:1,war:1,dis:1,dsr:1,mig:1,off:1,lab:1};
+const L={flow:1,idp:1,camp:1,ids:1,war:1,dis:1,dsr:1,mig:0,off:1,lab:1};
 const sw={flow:`<svg width="26" height="12"><circle cx="4" cy="6" r="2.4" fill="#e8613c"/><circle cx="13" cy="6" r="2.4" fill="#e8613c" opacity=".7"/><circle cx="22" cy="6" r="2.4" fill="#e8613c" opacity=".4"/></svg>`,
  idp:`<svg width="22" height="14"><rect x="2" y="1" width="18" height="12" rx="3" fill="#e9a184"/></svg>`,
  camp:`<svg width="16" height="16"><circle cx="8" cy="8" r="4.5" fill="#fff" stroke="#24505f" stroke-width="2"/></svg>`,
@@ -100,18 +100,18 @@ const sw={flow:`<svg width="26" height="12"><circle cx="4" cy="6" r="2.4" fill="
  lab:`<svg width="18" height="14"><text x="3" y="12" style="font:600 13px 'DM Sans',sans-serif;fill:#333">A</text></svg>`};
 const cnt=t=>EVENTS.filter(e=>ETYPE[e.id]===t).length;
 const LAYS=[['flow','People on refugee routes',flows.length+' routes'],['idp','Displaced at home',fm(T.d)],['camp','Camps and settlements',sites.filter(s=>s.t!==54).length],['ids','IDP sites',sites.filter(s=>s.t===54).length],['mig','Migration routes',new Set(ROUTES.map(r=>r.t)).size],['war','Conflict',cnt('w')+cnt('m')],['dis','Disease',cnt('d')],['dsr','Disaster',cnt('x')],['off','IRC US client offices',OFFICES.length],['lab','Labels','']];
-document.getElementById('lays').innerHTML=LAYS.map(l=>`<button class="opt" role="menuitemcheckbox" aria-checked="true" data-k="${l[0]}"><span class="sq"></span><i>${sw[l[0]]}</i>${l[1]}<small>${l[2]}</small></button>`).join('');
+document.getElementById('lays').innerHTML=LAYS.map(l=>`<button class="opt" role="menuitemcheckbox" aria-checked="${!!L[l[0]]}" data-k="${l[0]}"><span class="sq"></span><i>${sw[l[0]]}</i>${l[1]}<small>${l[2]}</small></button>`).join('');
 document.querySelectorAll('#lays .opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;L[k]=L[k]?0:1;b.setAttribute('aria-checked',!!L[k]);fill();render();legend()});
 const LG={camp:`<svg width="26" height="18"><circle cx="13" cy="9" r="8" class="lgcl"/><text x="13" y="12.5" text-anchor="middle" style="font:600 9px 'DM Sans',sans-serif;fill:#24505f">12</text></svg>`,war:`<svg width="40" height="14"><circle cx="7" cy="7" r="5.5" fill="#d1495b"/><circle cx="20" cy="7" r="5.5" fill="#7b5ea7"/><circle cx="33" cy="7" r="5.5" fill="#e09f3e"/></svg>`};
 function legend(){const rows=[['flow','People moving, 1 dot = '+fm(PER)],['idp','Displaced at home'],['camp','Camps and sites'],['mig','Migration route'],['war','Conflict, disease, disaster']];
  if(view==='irc'){rows.splice(1,1);rows.push(['off','IRC US client office'])}
- document.getElementById('legend').innerHTML=rows.filter(r=>r[0]==='war'?L.war||L.dis||L.dsr:r[0]==='camp'?L.camp||L.ids:L[r[0]]).map(r=>`<div>${LG[r[0]]||sw[r[0]]}<span>${r[1]}</span></div>`).join('')+(view==='irc'?`<div><svg width="22" height="14"><rect x="2" y="1" width="18" height="12" rx="3" fill="#f3d27a" stroke="#c2410c" stroke-width="1.6"/></svg><span>IRC program, outline on the 2027 Watchlist</span></div>`:'')}
+ document.getElementById('legend').innerHTML='<button id="lgk" aria-expanded="false">Key</button><div class="lgb">'+rows.filter(r=>r[0]==='war'?L.war||L.dis||L.dsr:r[0]==='camp'?L.camp||L.ids:L[r[0]]).map(r=>`<div>${LG[r[0]]||sw[r[0]]}<span>${r[1]}</span></div>`).join('')+(view==='irc'?`<div><svg width="22" height="14"><rect x="2" y="1" width="18" height="12" rx="3" fill="#f3d27a" stroke="#c2410c" stroke-width="1.6"/></svg><span>IRC program, outline on the 2027 Watchlist</span></div>`:'')+'</div>';document.getElementById('lgk').onclick=e=>{const o=document.getElementById('legend').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)}}
 
 function fit(){W=innerWidth;H=innerHeight;svg.attr('viewBox',`0 0 ${W} ${H}`);
  cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';
  const wide=W>760,avail=W-(wide&&cardOpen?360:0);
- CX=wide?avail/2+(cardOpen?0:0):W/2;CY=wide?H/2+12:H*.42;
- if(mode==='globe'){R=Math.max(140,Math.min(avail/2-24,H/2-(wide?34:60)))*K;ortho.scale(R).translate([CX,CY]).rotate(rot)}
+ CX=wide?avail/2:W/2;CY=wide?H/2-14:H*.42;
+ if(mode==='globe'){R=Math.max(140,Math.min(avail/2-40,H/2-(wide?96:60)))*K;ortho.scale(R).translate([CX,CY]).rotate(rot)}
  else{flat.rotate([rot[0],0]).fitExtent([[0,0],[avail-60,H-120]],{type:'Sphere'});flat.scale(flat.scale()*K).translate([CX,CY]);R=0}}
 const vis=p=>mode!=='globe'||d3.geoDistance(p,[-rot[0],-rot[1]])<1.54;
 // coarse outlines while the globe moves, Natural Earth 1:50m once it settles
@@ -128,12 +128,12 @@ function render(){fit();path.projection(proj);if(!fine)settle();
  const obs=[];if(!zin)evs.each(d=>{const t=ETYPE[d.id];if((t==='d'?L.dis:t==='x'?L.dsr:L.war)&&d.y<=year&&vis(d.p)){const q=proj(d.p);obs.push([q[0],q[1],d.y>=year-3?9:5])}});
  const placed=[];
  CL.forEach(d=>{d.v=(L.camp?d.n-d.ni:0)+(L.ids?d.ni:0);d.m=[d.c];d.q=null;if(!zin&&d.v&&vis(d.p))d.q=proj(d.p)});
- CL.filter(d=>d.q).sort((a,b)=>b.v-a.v).forEach(d=>{const rad=8+Math.sqrt(d.v)*.9;
+ CL.filter(d=>d.q).sort((a,b)=>b.v-a.v).forEach(d=>{const rad=3+Math.sqrt(d.v)*.5;
   const hit=placed.find(o=>Math.hypot(o.q[0]-d.q[0],o.q[1]-d.q[1])<o.rad+rad+2);
   if(hit){hit.tv+=d.v;hit.m.push(d.c);d.q=null;return}
   d.rad=rad;d.tv=d.v;placed.push(d)});
  placed.forEach(d=>{for(const o of obs){const dx=d.q[0]-o[0],dy=d.q[1]-o[1],dist=Math.hypot(dx,dy)||1,need=d.rad+o[2]+3;if(dist<need){d.q=[o[0]+dx/dist*need,o[1]+dy/dist*need]}}});
- clG.each(function(d){if(!d.q){this.style.display='none';return}const rr=8+Math.sqrt(d.tv)*.9;this.style.display='';this.setAttribute('transform',`translate(${d.q[0]},${d.q[1]})`);this.firstChild.setAttribute('r',rr);this.lastChild.textContent=d.tv;this.lastChild.style.fontSize=(d.tv>99?9.5:10.5)+'px'});
+ clG.each(function(d){if(!d.q){this.style.display='none';return}const rr=3+Math.sqrt(d.tv)*.5;this.style.display='';this.setAttribute('transform',`translate(${d.q[0]},${d.q[1]})`);this.firstChild.setAttribute('r',rr);this.lastChild.textContent='';this.lastChild.style.fontSize=(d.tv>99?9.5:10.5)+'px'});
  st.each(function(d){const p=[d.x,d.y],on=zin&&(d.t===54?L.ids:L.camp)&&vis(p);if(!on){this.style.display='none';return}const q=proj(p);this.style.display='';this.setAttribute('cx',q[0]);this.setAttribute('cy',q[1]);this.setAttribute('r',r)});
  const os=6*Math.min(1.6,sk);
  of.each(function(d){const p=[d[1],d[2]],on=view==='irc'&&L.off&&vis(p);if(!on){this.style.display='none';return}const q=proj(p);this.style.display='';this.setAttribute('x',q[0]-os/2);this.setAttribute('y',q[1]-os/2);this.setAttribute('width',os);this.setAttribute('height',os);this.setAttribute('rx',1.5);this.setAttribute('transform',`rotate(45 ${q[0]} ${q[1]})`)});
@@ -202,19 +202,19 @@ document.getElementById('reopen').onclick=()=>{openCard();summary()};
 const ircC=IRC.map(i=>C[i]).filter(Boolean);
 const ircDisp=sum(ircC,'f')+sum(ircC,'d'),allDisp=T.h+T.d,ircHost=sum(ircC,'h');
 const pct=v=>Math.round(100*v)+'%';
-const topR=flows.slice().sort((a,b)=>b.v-a.v).slice(0,6),topI=all.filter(c=>c.d).sort((a,b)=>b.d-a.d).slice(0,6);
+const topR=flows.slice().sort((a,b)=>b.v-a.v).slice(0,5),topI=all.filter(c=>c.d).sort((a,b)=>b.d-a.d).slice(0,6);
 function summary(){if(!cardOpen)return;
- if(view==='irc'){const ir=ircC.map(c=>({l:c.n,v:c.f+c.d+c.h,w:watchSet.has(c.i)})).sort((a,b)=>b.v-a.v).slice(0,8);
+ if(view==='irc'){const ir=ircC.map(c=>({l:c.n,v:c.f+c.d+c.h,w:watchSet.has(c.i)})).sort((a,b)=>b.v-a.v).slice(0,5);
  card.innerHTML=`${xb}<h2>The IRC serves clients in the countries <em>${pct(ircDisp/allDisp)}</em> of displaced people come from</h2>
- <p>Its ${IRC.length} country programs reach clients where ${pct(ircHost/T.h)} of people sheltering across borders and ${pct(sum(ircC,'d')/T.d)} of people displaced at home are living. Counts are UNHCR country totals, not IRC client numbers.</p>
+ <p>Its ${IRC.length} country programs reach clients where most displaced people now live. Counts are UNHCR country totals, not IRC client numbers.</p>
  <div class="figs"><div class="fig"><b>${IRC.length}</b><span>country programs</span></div><div class="fig"><b>${WATCH.filter(i=>ircSet.has(i)).length} of ${WATCH.length}</b><span>Watchlist countries with IRC programs</span></div></div>
  <h3>Program countries by displaced people</h3>${bars(ir,ir[0].v,'#e0a800')}
  <h3>2027 Emergency Watchlist</h3><div class="chips">${WATCH.slice(0,10).map((i,k)=>`<span class="chip w">${k+1}. ${esc(nm(i))}</span>`).join('')}${WATCH.length>10?`<span class="chip" title="${esc(WATCH.slice(10).map(nm).join(', '))}">+${WATCH.length-10} more</span>`:''}</div>`}
  else{card.innerHTML=`${xb}<h2><em>${Math.round(T.h/1e6)} million</em> people were living outside their own country at mid-2026</h2>
- <p>${Math.round(T.d/1e6)} million more were displaced inside it. Each moving dot stands for ${fm(PER)} people on a route. Drag the globe, tap a country or marker, or open the timeline.</p>
- <div class="figs"><div class="fig"><b>${(T.h/1e6).toFixed(1)}M</b><span>fled abroad</span></div><div class="fig"><b>${(T.d/1e6).toFixed(1)}M</b><span>displaced at home</span></div><div class="fig"><b>${(T.u/1e6).toFixed(1)}M</b><span>Palestine refugees under UNRWA</span></div><div class="fig"><b>${(Math.abs(T.h-T.p)/1e6).toFixed(1)}M</b><span>${T.h<T.p?'fewer':'more'} abroad than at end-2025</span></div></div>
+ <p>${Math.round(T.d/1e6)} million more were displaced inside it. Each moving dot is ${fm(PER)} people.</p>
+ <div class="figs"><div class="fig"><b>${(T.h/1e6).toFixed(1)}M</b><span>fled abroad</span></div><div class="fig"><b>${(T.d/1e6).toFixed(1)}M</b><span>displaced at home</span></div></div>
  <h3>Busiest routes</h3>${bars(topR.map(f=>({l:nm(f.o)+' → '+nm(f.a),v:f.v})),topR[0].v,'#ff7a50')}
- <h3>Most displaced at home</h3>${bars(topI.map(c=>({l:c.n,v:c.d})),topI[0].d,'#e07a5f')}`}
+`}
  wire(false)}
 const ensure=()=>{if(!cardOpen)openCard()};
 function openCountry(i){sel=i;fill();if(!i){summary();return}ensure();const c=C[i];if(cen[i])flyTo(cen[i]);
