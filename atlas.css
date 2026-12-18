@@ -74,7 +74,7 @@ body.card #time{right:374px}
 .track input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
 .track .knob{position:absolute;top:2px;width:2px;height:34px;margin-left:-1.5px;background:var(--accent);border-radius:2px;pointer-events:none}
 #card{position:fixed;top:16px;right:16px;width:340px;max-height:calc(100% - 32px);overflow:auto;padding:20px 22px;z-index:5}
-#card h2{font:600 26px/1.1 'Newsreader',Georgia,serif;margin:0 0 10px;hyphens:none;text-wrap:balance}
+#card h2{font:600 26px/1.1 'Newsreader',Georgia,serif;margin:0 0 10px;hyphens:none;text-wrap:pretty}
 #card h2 em{color:var(--accent);font-style:normal}
 body.irc #card h2 em{color:#c28e00}
 #card h3{font:600 12px 'DM Sans';color:var(--mute);margin:14px 0 6px}
