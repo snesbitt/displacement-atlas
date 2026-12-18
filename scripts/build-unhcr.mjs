@@ -116,4 +116,4 @@ const out = {
 console.log(`build-unhcr: ${label}, ${countries.length} countries, ${routes.length} routes, hosted ${total("h")}, IDPs ${total("d")}`);
 if (dry) { console.log("build-unhcr: dry run, nothing written."); process.exit(0) }
 writeFileSync(OUT, JSON.stringify(out));
-console.log("build-unhcr: wrote data/unhcr.json. Update About and roadmap figures, then run npm test.");
+console.log("build-unhcr: wrote data/unhcr.json. Update About figures, then run npm test.");

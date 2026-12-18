@@ -2,7 +2,7 @@ name: Refresh UNHCR data
 
 # Writes. Run by hand when UNHCR publishes a new release. It rebuilds
 # data/unhcr.json and opens a pull request. It never pushes to main and never
-# publishes: a person reviews the numbers, updates About and the Roadmap, and
+# publishes: a person reviews the numbers, updates About, and
 # merges. The read-only checks in test.yml then run on the pull request.
 on:
   workflow_dispatch:
@@ -38,6 +38,6 @@ jobs:
           title: "UNHCR ${{ inputs.period }} ${{ inputs.year }} data"
           body: >
             Rebuilt by the Refresh UNHCR data workflow. The content drift check
-            will fail until About and the Roadmap state the new figures. Update
+            will fail until About states the new figures. Update
             them in this branch, check the totals against UNHCR's own release,
             then merge.

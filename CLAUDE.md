@@ -17,7 +17,7 @@ node scripts/build-unhcr.mjs --year 2026 --period end-year --prev-year 2026 \
   --prev-period mid-year --as-of 2026-12-31 --published YYYY-MM-DD
 ```
 
-Then update the figures on About and the Roadmap until `npm test` passes.
+Then update the figures on About until `npm test` passes.
 The mirror is raw.githubusercontent.com/datasets/refugees-by-country. The
 UNHCR API itself was not reachable from the build machine in December 2026.
 
