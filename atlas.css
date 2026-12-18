@@ -149,3 +149,14 @@ body.irc #card h2 em{color:#c28e00}
 .shot{margin:4px 0 12px}.shot img{display:block;width:100%;height:170px;object-fit:cover;border-radius:10px;background:#e6e0d4}.shot figcaption{font-size:11.5px;color:var(--mute);margin-top:5px;line-height:1.4}
 .snav .ico{width:34px;padding:0;justify-content:center}.snav button:disabled{opacity:.4}
 #mm .opt{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}#mm .opt .lu{width:17px;height:17px;color:var(--mute)}
+
+/* preview: wordmark, collapsible key */
+#mark{display:flex;align-items:center;gap:.28em;padding:0 16px 0 18px;font:600 19px 'Newsreader',Georgia,serif;letter-spacing:-.01em;white-space:nowrap;border-right:1px solid var(--line)}
+#mark em{font-style:italic;font-weight:500;color:var(--accent)}
+#legend{padding:6px 10px}
+#legend .lgb{display:none;padding-top:4px}
+#legend.open .lgb{display:block}
+#lgk{border:0;background:none;font:500 13px 'DM Sans',sans-serif;color:#3a464c;padding:4px 2px;cursor:pointer}
+#lgk::after{content:' +';color:var(--mute)}
+#legend.open #lgk::after{content:' −'}
+@media (max-width:760px){#mark{display:none}}

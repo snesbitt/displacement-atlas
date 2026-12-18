@@ -4,7 +4,7 @@ import { read, json } from "../scripts/lib.mjs";
 const js = read("atlas.js"), html = read("index.html");
 // every element id the script looks up exists in the page
 const ids = [...js.matchAll(/getElementById\('([\w-]+)'\)/g)].map(m => m[1]);
-const made = new Set(["cx", "sp", "sn", "splay", "sall", "pastr", "yrt"]); // created by the script itself
+const made = new Set(["cx", "lgk", "sp", "sn", "splay", "sall", "pastr", "yrt"]); // created by the script itself
 for (const id of new Set(ids)) if (!made.has(id)) assert.ok(html.includes(`id="${id}"`), `index.html has no #${id}, which atlas.js uses`);
 // the page loads only files that are in the repo
 for (const [, src] of html.matchAll(/(?:src|href)="(?!https?:|#|mailto:)([^"]+)"/g)) assert.ok(read(src) !== undefined, `${src} is missing`);
