@@ -309,14 +309,13 @@ addEventListener('keydown',e=>{
  if(e.key===' '&&!(document.activeElement&&document.activeElement.tagName==='BUTTON')){e.preventDefault();cur?toggleStory():togglePlay();return}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const d=e.key==='ArrowRight'?1:-1;e.preventDefault();if(cur&&SL().includes(cur))storyStep(d);else{stopPlay();setYear(year+d)}}
 });
-// sources and help
-const srcs=document.getElementById('srcs'),help=document.getElementById('help');
+// sources
+const srcs=document.getElementById('srcs');
 function closeDlgs(){document.querySelectorAll('.dlg').forEach(d=>d.classList.remove('open'))}
 const closeSrc=closeDlgs;
 const openDlg=(d,x)=>{closeDlgs();d.classList.add('open');document.getElementById(x).focus()};
 document.getElementById('bsrc').onclick=()=>openDlg(srcs,'srcx');
-document.getElementById('bhelp').onclick=()=>openDlg(help,'helpx');
-document.getElementById('srcx').onclick=closeDlgs;document.getElementById('helpx').onclick=closeDlgs;
+document.getElementById('srcx').onclick=closeDlgs;
 document.querySelectorAll('.dlg').forEach(d=>d.onclick=e=>{if(e.target===d)closeDlgs()});
 
 // pinch to zoom on touch screens
@@ -334,9 +333,10 @@ function setView(v){view=v==='irc'?'irc':'overall';document.body.classList.toggl
  sel=null;fill();summary();legend();render()}
 document.getElementById('v-overall').onclick=()=>{location.hash='overall';document.getElementById('mw').classList.remove('open')};
 document.getElementById('v-irc').onclick=()=>{location.hash='irc';document.getElementById('mw').classList.remove('open')};
-addEventListener('hashchange',()=>setView(location.hash.slice(1)));
+const srcHash=()=>{if(location.hash==='#sources')openDlg(srcs,'srcx')};
+addEventListener('hashchange',()=>{setView(location.hash.slice(1));srcHash()});
 addEventListener('resize',render);
 timeEl.classList.add('open');
 if(!cardOpen){card.style.display='none';document.getElementById('reopen').style.display='flex'}
-setYear(Y1);setView(location.hash.slice(1));
+setYear(Y1);setView(location.hash.slice(1));srcHash();
 })();
