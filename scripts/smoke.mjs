@@ -9,7 +9,7 @@ const cfg = JSON.parse(readFileSync(join(ROOT, "scripts", "deploy-fresh.config.j
 const base = (process.env.SITE || cfg.baseUrl).replace(/\/+$/, "");
 const p = [];
 const hit = async (path) => { const r = await fetch(base + path + (path.includes("?") ? "&" : "?") + "smoke=" + Date.now()); return r };
-for (const page of ["/", "/about.html"]) { const r = await hit(page); if (!r.ok) p.push(`${page} returned ${r.status}`) }
+for (const page of ["/"]) { const r = await hit(page); if (!r.ok) p.push(`${page} returned ${r.status}`) }
 for (const f of ["unhcr", "events", "routes", "sites", "irc", "world-110m", "world-50m", "water"]) {
   const r = await hit(`/data/${f}.json`);
   if (!r.ok) { p.push(`/data/${f}.json returned ${r.status}`); continue }

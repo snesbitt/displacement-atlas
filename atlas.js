@@ -5,6 +5,7 @@ let WORLD,U,S,EV,RT,IR;
 try{[WORLD,U,S,EV,RT,IR]=await Promise.all(['world-110m','unhcr','sites','events','routes','irc'].map(n=>get('data/'+n+'.json')))}
 catch(e){document.getElementById('load').textContent='The map data could not load. Refresh to try again.';return}
 document.getElementById('load').remove();
+const PERIOD=U.period,YEAR=+PERIOD.slice(-4);
 const DATA={c:U.countries,f:U.routes,s:S.sites};
 const IRC=IR.programs,WATCH=IR.watchlist_2027,OFFICES=IR.us_offices.map(o=>[o.city,o.lonlat[0],o.lonlat[1]]),SHORT=IR.short_names;
 const C={};DATA.c.forEach(c=>{c.n=SHORT[c.i]||c.n.replace(/ \(.*\)$/,'');C[c.i]=c});
@@ -31,7 +32,7 @@ const svg=d3.select('#map'),tip=document.getElementById('tip'),card=document.get
 const cv=document.getElementById('fx'),cx2=cv.getContext('2d');
 const feats=topojson.feature(WORLD,WORLD.objects.countries).features.filter(f=>f.id!=='010');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=innerWidth,H=innerHeight,DPR=Math.min(2,devicePixelRatio||1),mode='globe',K=1,rot=[-22,-14],view='overall',sel=null,year=2026,R=300,CX=0,CY=0,cardOpen=innerWidth>760;
+let W=innerWidth,H=innerHeight,DPR=Math.min(2,devicePixelRatio||1),mode='globe',K=1,rot=[-22,-14],view='overall',sel=null,year=YEAR,R=300,CX=0,CY=0,cardOpen=innerWidth>760;
 if(cardOpen)document.body.classList.add('card');
 const ortho=d3.geoOrthographic().clipAngle(90),flat=d3.geoEqualEarth();
 let proj=ortho;const path=d3.geoPath(proj);
@@ -210,7 +211,7 @@ function summary(){if(!cardOpen)return;
  <div class="figs"><div class="fig"><b>${IRC.length}</b><span>country programs</span></div><div class="fig"><b>${WATCH.filter(i=>ircSet.has(i)).length} of ${WATCH.length}</b><span>Watchlist countries with IRC programs</span></div></div>
  <h3>Program countries by displaced people</h3>${bars(ir,ir[0].v,'#e0a800')}
  <h3>2027 Emergency Watchlist</h3><div class="chips">${WATCH.slice(0,10).map((i,k)=>`<span class="chip w">${k+1}. ${esc(nm(i))}</span>`).join('')}${WATCH.length>10?`<span class="chip" title="${esc(WATCH.slice(10).map(nm).join(', '))}">+${WATCH.length-10} more</span>`:''}</div>`}
- else{card.innerHTML=`${xb}<h2><em>${Math.round(T.h/1e6)} million</em> people were living outside their own country at mid-2026</h2>
+ else{card.innerHTML=`${xb}<h2><em>${Math.round(T.h/1e6)} million</em> people were living outside their own country at ${PERIOD}</h2>
  <p>${Math.round(T.d/1e6)} million more were displaced inside it. Each moving dot is ${fm(PER)} people.</p>
  <div class="figs"><div class="fig"><b>${(T.h/1e6).toFixed(1)}M</b><span>fled abroad</span></div><div class="fig"><b>${(T.d/1e6).toFixed(1)}M</b><span>displaced at home</span></div></div>
  <h3>Busiest routes</h3>${bars(topR.map(f=>({l:nm(f.o)+' → '+nm(f.a),v:f.v})),topR[0].v,'#ff7a50')}
@@ -224,7 +225,7 @@ function openCountry(i){sel=i;fill();if(!i){summary();return}ensure();const c=C[
  ${out.length?`<h3>Largest routes out</h3>${bars(out.map(f=>({l:nm(f.a),v:f.v})),out[0].v,'#ff7a50')}`:''}
  ${inn.length?`<h3>Largest routes in</h3>${bars(inn.map(f=>({l:nm(f.o),v:f.v})),inn[0].v,'#ff7a50')}`:''}
  ${!out.length&&!inn.length?'<p class="src">No single route of 50,000 people or more starts or ends here.</p>':''}
- ${evh?`<h3>Events</h3><div class="chips">${evh}</div>`:''}<p class="src" style="margin-top:10px">UNHCR, mid-2026.</p>`;wire(true)}
+ ${evh?`<h3>Events</h3><div class="chips">${evh}</div>`:''}<p class="src" style="margin-top:10px">UNHCR, ${PERIOD}.</p>`;wire(true)}
 const TN={w:'Conflict',d:'Disease',x:'Disaster',m:'Exodus'};
 const ICO={p:'<svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>',pa:'<svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></svg>',l:'<svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>',r:'<svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>'};
 // stories: every event in date order, filterable by type
@@ -261,7 +262,7 @@ function openRoute(r){stopStory();cur=null;sel=null;fill();ensure();flyTo(r.mid,
 // timeline: a line of how many people were displaced each year, with the crises on it
 const track=document.getElementById('track'),yrin=document.getElementById('yrin'),fillr=document.getElementById('fillr'),timeEl=document.getElementById('time');
 const TR=(U.trend||[]).map(t=>({y:t[0],p:t[1],v:t[2]+t[3]+t[4]}));
-const Y0=Math.max(2011,Math.min(...EVENTS.map(e=>e.y))),Y1=2026,xp=y=>100*(y-Y0)/(Y1-Y0);
+const Y0=Math.max(2011,Math.min(...EVENTS.map(e=>e.y))),Y1=YEAR,xp=y=>100*(y-Y0)/(Y1-Y0);
 yrin.min=Y0;yrin.max=Y1;
 {const tr=TR.filter(t=>t.y>=Y0),vm=d3.max(tr,t=>t.v)||1,sp=d3.select('#spark').attr('viewBox','0 0 100 26');
  const x=t=>xp(t.y),y=t=>26-24*t.v/vm;
@@ -272,7 +273,7 @@ yrin.min=Y0;yrin.max=Y1;
 [Y0,2016,2021,Y1].forEach(y=>{const t=document.createElement('div');t.className='tick';t.style.left=xp(y)+'%';t.textContent=y;track.appendChild(t)});
 [...new Set(EVENTS.map(e=>e.y))].forEach(y=>{const b=document.createElement('button');b.className='ev';b.style.left=xp(y)+'%';const es=EVENTS.filter(e=>e.y===y);b.setAttribute('aria-label',es.map(e=>e.t).join(', '));b.title=es.map(e=>e.d+': '+e.t).join('\n');b.dataset.y=y;b.onclick=()=>{stopPlay();setYear(y);openEvent(es[es.length-1])};track.appendChild(b)});
 const knob=document.createElement('div');knob.className='knob';track.appendChild(knob);
-const capOf=y=>{const t=TR.find(t=>t.y===y);const v=t?(t.v/1e6).toFixed(1)+'M displaced':'';return y>=Y1?`${v} at mid-2026`:`${v} at end-${y}. Map shows mid-2026`};
+const capOf=y=>{const t=TR.find(t=>t.y===y);const v=t?(t.v/1e6).toFixed(1)+'M displaced':'';return y>=Y1?`${v} at ${PERIOD}`:`${v} at end-${y}. Map shows ${PERIOD}`};
 function setYear(y,quiet){year=Math.max(Y0,Math.min(Y1,y));yrin.value=year;document.getElementById('yr').textContent=year;fillr.style.width=xp(year)+'%';knob.style.left=xp(year)+'%';const pr=document.getElementById('pastr');if(pr)pr.setAttribute('width',xp(year));track.querySelectorAll('.ev').forEach(b=>b.classList.toggle('on',+b.dataset.y<=year));fill();render()}
 yrin.addEventListener('input',()=>{stopPlay();stopStory();setYear(+yrin.value)});
 // the large year doubles as an input
@@ -289,7 +290,7 @@ document.getElementById('spd').onclick=e=>{speed=SP[(SP.indexOf(speed)+1)%SP.len
 
 // menus
 function menu(btn,m){btn.onclick=e=>{e.stopPropagation();const o=!m.classList.contains('open');document.querySelectorAll('.menu').forEach(x=>x.classList.remove('open'));document.querySelectorAll('.mb').forEach(x=>x.setAttribute('aria-expanded',false));if(o){m.classList.add('open');btn.setAttribute('aria-expanded',true)}}}
-menu(document.getElementById('bw'),document.getElementById('mw'));menu(document.getElementById('bl'),document.getElementById('ml'));menu(document.getElementById('bm'),document.getElementById('mm'));
+menu(document.getElementById('bw'),document.getElementById('mw'));menu(document.getElementById('bl'),document.getElementById('ml'));
 document.addEventListener('click',e=>{if(!e.target.closest('#tl')){document.querySelectorAll('.menu').forEach(x=>x.classList.remove('open'));document.querySelectorAll('.mb').forEach(x=>x.setAttribute('aria-expanded',false))}});
 
 // search

@@ -160,3 +160,4 @@ body.irc #card h2 em{color:#c28e00}
 #lgk::after{content:' +';color:var(--mute)}
 #legend.open #lgk::after{content:' −'}
 @media (max-width:760px){#mark{display:none}}
+#edition{margin-left:10px;padding:3px 9px;border-radius:999px;background:#fdebe3;color:#9a3a14;font:600 12px 'DM Sans',sans-serif;letter-spacing:.02em;font-style:normal}
