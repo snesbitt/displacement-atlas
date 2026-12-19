@@ -6,10 +6,10 @@ wins. Read both before changing anything.
 
 ## What it is
 
-An interactive globe of forced displacement at mid-2026, from public data.
+An interactive globe of forced displacement from UNHCR's latest release (mid-2026 as of December 2026), from public data.
 Two views: World (all displacement) and IRC (where the International Rescue
 Committee serves clients). A timeline and a Stories index cover the crises
-behind the numbers from 2011 to 2026.
+behind the numbers from 2011 to the latest release.
 
 Part of Susan's agentic portfolio. Follows the portfolio conventions: static
 HTML, CSS and one JS file, no build step, GitHub to Netlify, no accounts, no
@@ -19,7 +19,8 @@ analytics.
 
 1. Never push to `main` from a Claude session. Commit, then hand Susan the push command.
 2. A job that writes is never a job that checks. `test.yml` only reads.
-   `refresh-unhcr.yml` only writes, and only to a pull request.
+   `refresh-unhcr.yml` writes only `data/unhcr.json` and `index.html`, and only
+   after `npm test` passes on the result.
 3. Never show an estimate as data. Never fill a gap with a plausible number.
    A dated figure past its `max_age_days` fails `npm test`.
 4. Publish nothing partial. `build-unhcr.mjs` stops and writes nothing on any gap.

@@ -1,20 +1,11 @@
 #!/usr/bin/env node
-// Read-only. Every figure the About page states is
-// recomputed from data/ and must appear as written. Fix: change the page.
-import { read, json, text, finish } from "./lib.mjs";
-const u = json("data/unhcr.json"), s = json("data/sites.json"), ev = json("data/events.json").events, rt = json("data/routes.json").routes, irc = json("data/irc.json");
-const sum = k => u.countries.reduce((a, c) => a + c[k], 0);
-const m = v => (v / 1e6).toFixed(1) + " million";
-const camps = new Set(s.sites.map(x => x[1])).size;
-const firstYear = Math.min(...ev.map(e => e.year)), lastYear = Math.max(...ev.map(e => e.year));
-const expect = {
-  "about.html": [m(sum("h")) + " people were living outside", m(sum("d")) + " were displaced inside", m(sum("u")) + " Palestine refugees", `${ev.length} crises from ${firstYear} to ${lastYear}`, `${rt.length} irregular migration routes`, `formal settlements in ${camps} countries`, "100,000 people or more", "one dot stands for 50,000"],
-};
+// Read-only. Figures and dates in index.html follow data/ through
+// scripts/sync-copy.mjs (run with --check by npm test). This adds the checks
+// that script does not cover. Fix: change the page.
+import { read, finish } from "./lib.mjs";
 const p = [];
-for (const [f, needs] of Object.entries(expect)) { const t = text(read(f)).toLowerCase(); for (const n of needs) if (!t.includes(n.toLowerCase())) p.push(`${f} should say "${n}" (recomputed from data/)`) }
-const js = read("atlas.js");
-if (!/const PER=50000;/.test(js)) p.push("atlas.js changed dots-per-person; update About");
-if (!/const MINR=100000;/.test(js)) p.push("atlas.js changed the route floor; update About");
 // in-page anchors resolve
-for (const f of ["about.html", "index.html"]) for (const [, file, id] of read(f).matchAll(/href="([a-z-]*\.html)?#([\w-]+)"/g)) { const target = read(file || f); if (!new RegExp(`id="${id}"`).test(target)) p.push(`${f} links to ${file || ""}#${id}, which does not exist`) }
+for (const [, id] of read("index.html").matchAll(/href="#([\w-]+)"/g)) if (!new RegExp(`id="${id}"`).test(read("index.html"))) p.push(`index.html links to #${id}, which does not exist`);
+// no page links to the removed About, Guide or Roadmap pages
+for (const f of ["index.html", "atlas.js"]) for (const gone of ["about.html", "guide.html", "roadmap.html"]) if (read(f).includes(gone)) p.push(`${f} links to ${gone}, which was removed`);
 finish("Content drift check", p);

@@ -1,5 +1,5 @@
 {
   "baseUrl": "https://displacement-atlas.netlify.app",
-  "files": ["index.html", "about.html", "atlas.js", "atlas.css", "data/unhcr.json", "data/events.json"],
+  "files": ["index.html", "atlas.js", "atlas.css", "data/unhcr.json", "data/events.json"],
   "note": "Files compared byte-for-byte against the live site. Change baseUrl if the site gets its own domain."
 }
